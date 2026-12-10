@@ -16,11 +16,14 @@ const sourceInputs = [
 	'waku.config.ts',
 	'package.json',
 	'pnpm-workspace.yaml',
-	'**/src/**/*.{js,ts,jsx,tsx}',
+	'**/src/**/*.{js,ts,jsx,tsx,css,woff2}',
+	'public/images/**',
+	'public/robots.txt',
 ]
 
 export default defineConfig({
 	build: {
+		assetsInlineLimit: (file) => file.endsWith('.woff2') || undefined,
 		rollupOptions: {
 			external: (id) =>
 				[
