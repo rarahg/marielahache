@@ -4,9 +4,8 @@ import { useEffect } from 'react'
 function DevStyleXInjectImpl() {
 	useEffect(() => {
 		if (import.meta.env.DEV) {
-			// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-			// @ts-expect-error
-			import('virtual:stylex:css-only')
+			// @ts-expect-error: virtual module provided by the StyleX Vite plugin
+			void import('virtual:stylex:css-only')
 		}
 	}, [])
 	return <link href='/virtual:stylex.css' rel='stylesheet' />

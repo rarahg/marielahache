@@ -27,9 +27,7 @@ const schema = z
 	)
 
 export const site = await airtable
-	/* eslint-disable @cspell/spellchecker */
 	.base('appn0HcR7VtNjIEiG')
-	/* eslint-disable @cspell/spellchecker */
 	.table('tbl7AZI43aikb4jws')
 	.select()
 	.all()

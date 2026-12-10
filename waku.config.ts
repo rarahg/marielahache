@@ -1,7 +1,8 @@
-import stylex from '@stylexjs/unplugin'
-import react from '@vitejs/plugin-react'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import stylex from '@stylexjs/unplugin'
+import react from '@vitejs/plugin-react'
 import { defineConfig } from 'waku/config'
 
 import { basePath } from './src/basePath'

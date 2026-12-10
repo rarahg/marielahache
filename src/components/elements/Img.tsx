@@ -23,5 +23,5 @@ export async function Img({
 			<OptimizedImage image={image} {...rest} {...props(styles.base, style)} />
 		)
 	}
-	return <img {...rest} {...props(styles.base, style)} />
+	return <img alt={alt} {...rest} {...props(styles.base, style)} />
 }

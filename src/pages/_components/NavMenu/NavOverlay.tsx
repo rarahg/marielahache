@@ -70,7 +70,9 @@ export function NavOverlay({
 }) {
 	const { path } = useRouter()
 	const [open, setOpen] = useState(false)
-	const close = () => setOpen(false)
+	function close() {
+		setOpen(false)
+	}
 	return (
 		<Dialog.Root onOpenChange={setOpen} open={open}>
 			<Row

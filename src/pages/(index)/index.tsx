@@ -4,7 +4,7 @@ export default async function HomePage() {
 	return <PageTemplate slug='' />
 }
 
-export const getConfig = async () => {
+export async function getConfig() {
 	return {
 		render: 'static',
 	} as const

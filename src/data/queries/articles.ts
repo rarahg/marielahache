@@ -33,9 +33,7 @@ const schema = z
 	.transform((rows) => rows.filter(({ slug }) => slug !== '').reverse())
 
 export const allContents = airtable
-	/* eslint-disable @cspell/spellchecker */
 	.base('app1h1sNhPySdTHMO')
-	/* eslint-disable @cspell/spellchecker */
 	.table('tbluICH2KZ6nQ7qAq')
 	.select({
 		view: 'Grid view',

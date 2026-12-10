@@ -1,0 +1,12 @@
+import core, { ignorePatterns } from '@prncss-xyz/config/oxlint/core'
+import react from '@prncss-xyz/config/oxlint/react'
+import stylex from '@prncss-xyz/config/oxlint/stylex'
+import type { OxlintConfig } from 'oxlint'
+
+const lintConfig: OxlintConfig = {
+	extends: [core, react, stylex],
+	ignorePatterns,
+	plugins: [],
+}
+
+export default lintConfig

@@ -30,7 +30,7 @@ export default async function Layout({
 
 const { title } = site
 
-const getData = async () => {
+async function getData() {
 	const contents = await getPages()
 	return {
 		entries: contents.map(({ slug, title }) => ({
@@ -41,7 +41,7 @@ const getData = async () => {
 	}
 }
 
-export const getConfig = async () => {
+export async function getConfig() {
 	return {
 		render: 'static',
 	} as const

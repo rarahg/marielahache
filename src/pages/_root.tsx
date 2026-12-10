@@ -15,7 +15,7 @@ export default async function RootElement({
 	)
 }
 
-export const getConfig = async () => {
+export async function getConfig() {
 	return {
 		render: 'static',
 	} as const

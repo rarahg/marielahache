@@ -16,20 +16,19 @@ type BoxProps = ElemProps<'a'>
 export function A({ children, href, style, ...rest }: BoxProps) {
 	if (href && (href.startsWith('/') || href.startsWith('.')))
 		return (
-			<Link
-				children={children}
-				to={href as any}
-				{...rest}
-				{...props(styles.base, style)}
-			/>
+			<Link to={href as any} {...rest} {...props(styles.base, style)}>
+				{children}
+			</Link>
 		)
 	return (
 		<a
-			children={children}
 			href={href}
+			rel='noreferrer'
 			target='_blank'
 			{...rest}
 			{...props(styles.base, style)}
-		/>
+		>
+			{children}
+		</a>
 	)
 }

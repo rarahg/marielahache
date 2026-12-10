@@ -6,9 +6,7 @@ export const colors = defineVars({
 })
 
 export const fontFamilies = defineVars({
-	// eslint-disable-next-line @cspell/spellchecker
 	base: 'playfair, sans-serif',
-	// eslint-disable-next-line @cspell/spellchecker
 	heading: 'playfair, sans-serif',
 })
 

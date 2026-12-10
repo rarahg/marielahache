@@ -5,15 +5,17 @@
 			"outputs": ["coverage/**"]
 		},
 		"check:types": {},
-		"check:prettier": {},
-		"check:eslint": {},
-		"fix:prettier": {},
-		"fix:eslint": {},
+		"nofix:fmt": {},
+		"nofix:lint": {},
+		"fix:fmt": {
+			"dependsOn": ["fix:lint"]
+		},
+		"fix:lint": {},
 		"fix": {
-			"dependsOn": ["fix:prettier", "fix:eslint"]
+			"dependsOn": ["fix:fmt", "fix:lint"]
 		},
 		"nofix": {
-			"dependsOn": ["nofix:prettier", "nofix:eslint"]
+			"dependsOn": ["nofix:fmt", "nofix:lint"]
 		},
 		"check": {
 			"dependsOn": ["check:types", "check:tests", "build"]
