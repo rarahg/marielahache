@@ -1,12 +1,15 @@
 'use client'
 import { Button } from '@base-ui/react'
+import {
+	ImageWithPlaceHolder,
+	isoAssert,
+	type ResponsiveImage,
+} from '@prncss-xyz/react-utils'
 import { create, props } from '@stylexjs/stylex'
 import { useState } from 'react'
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6'
 
 import { fontSizes } from '@/components/tokens.stylex'
-import { ResponsiveImage } from '@/images/getResponsiveImage'
-import { OptimizedImage } from '@/images/OptimizedImage'
 
 import { Col, Row } from '../Box'
 import { useRegisterSwipe } from '../useRegisterSwipe'
@@ -41,6 +44,12 @@ const styles = create({
 		opacity: 0,
 	},
 })
+
+function imageClassName() {
+	const { className } = props(styles.image)
+	isoAssert(className)
+	return className
+}
 
 export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 	const [index, setIndex] = useState(0)
@@ -77,7 +86,10 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 							{...swipeHandlers}
 							{...props(styles.atopContent, i !== index && styles.invisible)}
 						>
-							<OptimizedImage image={image} style={styles.image} />
+							<ImageWithPlaceHolder
+								image={image}
+								imgClassName={imageClassName()}
+							/>
 						</div>
 					))}
 				</div>

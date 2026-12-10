@@ -22,7 +22,13 @@ const sourceInputs = [
 export default defineConfig({
 	build: {
 		rollupOptions: {
-			external: ['sharp'],
+			external: (id) =>
+				[
+					'sharp',
+					'rehype-mermaid',
+					'mermaid-isomorphic',
+					'playwright-core',
+				].some((pkg) => id === pkg || id.startsWith(`${pkg}/`)),
 		},
 	},
 	define: {
@@ -39,9 +45,10 @@ export default defineConfig({
 					},
 					dev: process.env.NODE_ENV === 'development',
 					devMode: 'css-only',
+					cssInjectionTarget: (fileName) =>
+						/(^|\/)_layout-[^/]+\.css$/.test(fileName),
 					devPersistToDisk: true,
 					runtimeInjection: false,
-					useCSSLayers: true,
 				}),
 		react({ compiler: true }),
 	],
@@ -100,6 +107,7 @@ export default defineConfig({
 				cache: false,
 				command: [
 					'vp run test:units',
+					'vp run check:box',
 					'vp run build',
 					'vp run check',
 					'vp run tsc',
@@ -107,7 +115,12 @@ export default defineConfig({
 			},
 			pre_commit: {
 				cache: false,
-				command: ['vp run test:units:changed', 'vp run build', 'vp run tsc'],
+				command: [
+					'vp run test:units:changed',
+					'vp run check:box',
+					'vp run build',
+					'vp run tsc',
+				],
 			},
 		},
 	},

@@ -1,9 +1,8 @@
+import { DevStyleXInject } from '@prncss-xyz/react-utils'
 import { create, props } from '@stylexjs/stylex'
 import { ReactNode } from 'react'
 
 import { colorStyles } from '@/components/sharedStyles'
-
-import { DevStyleXInject } from './DevStylexInject'
 
 const styles = create({
 	root: {
@@ -15,7 +14,7 @@ const styles = create({
 export function BaseLayout({ children }: { children: ReactNode }) {
 	return (
 		<>
-			<DevStyleXInject cssHref='/stylex.css' />
+			<DevStyleXInject />
 			<div {...props(colorStyles.direct, styles.root)}>{children}</div>
 		</>
 	)

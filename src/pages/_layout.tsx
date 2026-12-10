@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import '@prncss-xyz/react-utils/reset.css'
 import './_components/index.css'
 
 import { Col } from '@/components/Box'
