@@ -1,6 +1,8 @@
 import slugify from '@sindresorhus/slugify'
 import z from 'zod'
 
+import { getOne } from '@/utils/getOne'
+
 import { airtable } from '../airtable'
 import { site } from './site'
 
@@ -32,7 +34,7 @@ const schema = z
 	)
 	.transform((rows) => rows.filter(({ title }) => title !== ''))
 
-export const allContents = airtable
+const allContents = airtable
 	.base('app1h1sNhPySdTHMO')
 	.table('tblry9Zngfymy3css')
 	.select({
@@ -51,8 +53,5 @@ export async function getPageSlugs() {
 }
 
 export async function getPage(slug: string) {
-	const contents = await allContents
-	const data = contents.find((content) => content.slug === slug)
-	if (!data) throw new Error('Not found')
-	return data
+	return getOne(await allContents, (content) => content.slug === slug)
 }

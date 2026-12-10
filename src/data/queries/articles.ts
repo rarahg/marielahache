@@ -32,7 +32,7 @@ const schema = z
 	)
 	.transform((rows) => rows.filter(({ slug }) => slug !== '').reverse())
 
-export const allContents = airtable
+const allContents = airtable
 	.base('app1h1sNhPySdTHMO')
 	.table('tbluICH2KZ6nQ7qAq')
 	.select({

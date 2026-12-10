@@ -1,13 +1,16 @@
-import { baseUrl } from '@/basePath'
-import { Col } from '@/components/Box'
-import { QR } from '@/components/QR'
+import { QRView } from '@/components/QR'
 import { site } from '@/data/queries/site'
+import { Col } from '@/layouts/Box'
+import { baseUrl } from '@/meta'
 
-export default async function HomePage() {
+const { title } = site
+
+export default async function QRPage() {
 	return (
-		<Col align='center' gap={7} justify='end' size='fullSize'>
+		<Col align='center' gap={7} justify='end' h='full' w='full'>
+			<title>{'QR CODE - ' + title}</title>
 			<div />
-			<QR href={baseUrl} name={site.title} />
+			<QRView href={baseUrl} name={title} />
 		</Col>
 	)
 }

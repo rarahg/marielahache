@@ -1,24 +1,32 @@
-import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { buildBasePath } from '@prncss-xyz/react-utils/vite'
 import stylex from '@stylexjs/unplugin'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite-plus'
 
 import fmt from './oxfmt.config'
 import lint from './oxlint.config'
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+import {
+	stylexLightningCssOptions,
+	stylexRootCssInjectionTarget,
+} from './stylex.config'
 
 const sourceInputs = [
 	'tsconfig.json',
 	'vite.config.ts',
-	'waku.config.ts',
 	'package.json',
 	'pnpm-workspace.yaml',
 	'**/src/**/*.{js,ts,jsx,tsx,css,woff2}',
 	'public/images/**',
 	'public/robots.txt',
+]
+
+const buildEnv = [
+	'AIRTABLE_TOKEN',
+	'VITE_GITHUB_REPOSITORY',
+	'VITE_BASE_URL',
+	'VITE_BASE_PATH',
 ]
 
 export default defineConfig({
@@ -27,6 +35,7 @@ export default defineConfig({
 		rollupOptions: {
 			external: (id) =>
 				[
+					'virtual:stylex:css-only',
 					'sharp',
 					'rehype-mermaid',
 					'mermaid-isomorphic',
@@ -34,30 +43,31 @@ export default defineConfig({
 				].some((pkg) => id === pkg || id.startsWith(`${pkg}/`)),
 		},
 	},
-	define: {
-		'import.meta.vitest': 'undefined',
-	},
 	fmt,
 	lint,
 	plugins: [
+		// the StyleX Vite plugin (@stylexjs/unplugin), keeps file watchers and cause the Vite dev server to keep alive when tests have completed
 		process.env.VITEST
 			? null
 			: stylex.vite({
-					aliases: {
-						'@/*': [path.resolve(__dirname, 'src/*')],
+					env: {
+						basePath: buildBasePath(process.env),
 					},
-					dev: process.env.NODE_ENV === 'development',
+					aliases: {
+						'@/*': [fileURLToPath(new URL('./src/*', import.meta.url))],
+					},
 					devMode: 'css-only',
-					cssInjectionTarget: (fileName) =>
-						/(^|\/)_layout-[^/]+\.css$/.test(fileName),
 					devPersistToDisk: true,
+					lightningcssOptions: stylexLightningCssOptions,
+					cssInjectionTarget: stylexRootCssInjectionTarget,
 					runtimeInjection: false,
+					useCSSLayers: { before: ['reset'] },
 				}),
 		react({ compiler: true }),
 	],
 	resolve: {
 		alias: {
-			'@': path.resolve(__dirname, './src'),
+			'@': fileURLToPath(new URL('./src', import.meta.url)),
 		},
 	},
 	run: {
@@ -81,14 +91,7 @@ export default defineConfig({
 				cache: {
 					output: ['dist/**'],
 					input: sourceInputs,
-					env: [
-						'DEV',
-						'NODE_ENV',
-						'AIRTABLE_TOKEN',
-						'VITE_GITHUB_REPOSITORY',
-						'VITE_BASE_URL',
-						'VITE_BASE_PATH',
-					],
+					env: buildEnv,
 				},
 			},
 			tsc: {
@@ -96,6 +99,28 @@ export default defineConfig({
 					input: sourceInputs,
 				},
 				command: 'tsc --noEmit',
+				dependsOn: ['build'],
+			},
+			'tsc:changed': {
+				cache: {
+					input: sourceInputs,
+				},
+				command: 'tsc --noEmit',
+			},
+			'test:e2e': {
+				cache: {
+					input: [
+						...sourceInputs,
+						'playwright.config.ts',
+						'spec/**/*.spec.tsx',
+					],
+					env: buildEnv,
+				},
+				command: 'playwright test',
+				dependsOn: ['build'],
+			},
+			'test:e2e:changed': {
+				command: 'playwright test --only-changed',
 			},
 			'test:units': {
 				cache: {
@@ -107,40 +132,44 @@ export default defineConfig({
 				command: 'vp test --changed',
 			},
 			ci: {
+				// Cancelling parallel tasks can orphan Playwright's web server and
+				// keep the runner's output pipes open after a test failure.
 				cache: false,
 				command: [
 					'vp run test:units',
+					'vp run check:knip',
 					'vp run check:box',
 					'vp run build',
 					'vp run check',
 					'vp run tsc',
+					'vp run test:e2e',
 				],
 			},
 			pre_commit: {
 				cache: false,
 				command: [
 					'vp run test:units:changed',
+					'vp run check:knip',
 					'vp run check:box',
 					'vp run build',
-					'vp run tsc',
+					'vp run tsc:changed',
+					'vp run test:e2e:changed',
 				],
 			},
 		},
-	},
-	ssr: {
-		external: ['sharp'],
 	},
 	staged: {
 		'*': 'vp check --fix',
 	},
 	test: {
 		coverage: {
+			exclude: ['**/src/**/*.test.{js,ts,jsx,tsx}'],
 			provider: 'v8',
 			reporter: ['text', 'json'],
 		},
-		environment: 'jsdom',
 		globals: true,
-		includeSource: ['src/**/*.{js,ts}'],
+		include: ['**/src/**/*.test.{js,ts,jsx,tsx}'],
 		passWithNoTests: true,
+		pool: 'forks',
 	},
 })

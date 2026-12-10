@@ -7,6 +7,11 @@ const lintConfig: OxlintConfig = {
 	extends: [core, react, stylex],
 	ignorePatterns,
 	plugins: [],
+	settings: {
+		react: {
+			version: '19.2.3',
+		},
+	},
 }
 
 export default lintConfig

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://unpkg.com/knip@5/schema.json",
+	"entry": [
+		"waku.config.ts!",
+		"src/waku.server.tsx!",
+		"src/pages/**/*.{ts,tsx}!",
+		"src/layouts/box.config.ts!"
+	],
+	"project": ["src/**/*.{ts,tsx}!"],
+	"ignore": [
+		"src/pages.gen.ts",
+		"src/layouts/elements/*",
+		"src/layouts/tokens/*.stylex.ts",
+		"src/fixtures/*"
+	],
+	"ignoreDependencies": [
+		"playwright-core",
+		"@commitlint/cli",
+		"sharp",
+		"rehype-mermaid"
+	],
+	"ignoreBinaries": ["vpr"]
+}

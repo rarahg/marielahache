@@ -1,45 +1,55 @@
+import { DevStyleXInject } from '@prncss-xyz/react-utils'
+import * as stylex from '@stylexjs/stylex'
 import type { ReactNode } from 'react'
 
-import '@prncss-xyz/react-utils/reset.css'
-import './_components/index.css'
-
-import { Col } from '@/components/Box'
+import { NavigationProvider } from '@/components/NavLink'
+import { PageMeta } from '@/components/PageMeta'
 import { getPages } from '@/data/queries/pages'
 import { site } from '@/data/queries/site'
+import { Navigation } from '@/features/NavMenu'
+import { Col } from '@/layouts/Box'
+import { basePath } from '@/meta'
 
-import { BaseLayout } from './_components/BaseLayout'
-import { Navigation } from './_components/NavMenu'
+const { title, description } = site
 
-export default async function Layout({
+const styles = stylex.create({
+	root: {
+		isolation: 'isolate',
+		minHeight: '100vh',
+	},
+})
+
+export default async function RootLayout({
 	children,
 }: {
 	children: ReactNode
-	path: string
 }) {
-	const data = await getData()
+	const pages = await getPages()
 	return (
-		<BaseLayout>
-			<Navigation data={data} />
-			<title>{data.title}</title>
-			<meta content={site.description} name='description' />
-			<Col align='center' as='main' p={4}>
-				{children}
+		<NavigationProvider>
+			<Col style={styles.root}>
+				<PageMeta title={title} description={description} />
+				<link
+					rel='icon'
+					type='image/png'
+					href={basePath + 'images/favicon.png'}
+				/>
+				<DevStyleXInject />
+				<Navigation
+					data={{
+						entries: pages.map(({ slug, title }) => ({
+							title,
+							to: '/' + slug,
+						})),
+						title,
+					}}
+				/>
+				<Col align='center' as='main' p={4}>
+					{children}
+				</Col>
 			</Col>
-		</BaseLayout>
+		</NavigationProvider>
 	)
-}
-
-const { title } = site
-
-async function getData() {
-	const contents = await getPages()
-	return {
-		entries: contents.map(({ slug, title }) => ({
-			title,
-			to: '/' + slug,
-		})),
-		title,
-	}
 }
 
 export async function getConfig() {

@@ -1,28 +1,30 @@
 {
-	"name": "template",
+	"name": "marielahache",
 	"version": "0.0.0",
-	"private": false,
+	"private": true,
 	"type": "module",
 	"scripts": {
-		"clean": "rm -rf **/{dist,coverage}",
-		"clean-all": "rm -rf **/{node_modules,dist,coverage}",
-		"dev": "waku dev",
-		"dev:test:units": "vp run test:units --watch",
+		"dev": "waku dev --host ${HOST:-127.0.0.1} --port ${PORT:-3000}",
 		"core:build": "vp run build",
 		"dev:start": "vp run start",
+		"typegen": "waku router typegen",
+		"gen:box": "gen-box src/layouts/box.config.ts",
 		"prepare": "git config --local --get core.hooksPath >/dev/null 2>&1 || vp config",
+		"dev:test:units": "vp run test:units --watch",
 		"check:test:units": "vp run test:units",
-		"check:tsc": "vp run tsc",
-		"fix": "vp check --fix",
-		"gen:box": "gen-box src/components/box.config.ts",
-		"check:box": "gen-box src/components/box.config.ts --check"
+		"check:test:e2e": "playwright test",
+		"check:test:e2e:ui": "playwright test --ui",
+		"check:test:e2e:report": "playwright show-report",
+		"check:tsc": "vp run tsc:changed",
+		"check:knip": "knip --production --cache",
+		"check:box": "gen-box src/layouts/box.config.ts --check",
+		"fix": "vp check --fix"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
 		"@prncss-xyz/react-utils": "^0.9.0",
 		"@sindresorhus/slugify": "^4.0.1",
 		"@stylexjs/stylex": "^0.19.2",
-		"@types/node": "^26.6.11",
 		"airtable": "^0.12.2",
 		"playwright": "1.65.2",
 		"playwright-core": "1.65.2",
@@ -33,26 +35,35 @@
 		"react-server-dom-webpack": "~19.3.1",
 		"rehype-mermaid": "^3.0.0",
 		"sharp": "^0.35.6",
-		"waku": "1.0.0-rc.6",
-		"zod": "^4.6.7"
+		"waku": "1.0.0-rc.6"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@commitlint/cli": "^21.3.0",
 		"@commitlint/config-conventional": "^21.3.0",
-		"@img/sharp-linux-x64": "^0.35.6",
+		"@commitlint/types": "^21.3.0",
+		"@playwright/test": "1.65.2",
 		"@prncss-xyz/config": "^0.5.0",
 		"@stylexjs/unplugin": "^0.19.2",
+		"@types/node": "^26.6.11",
 		"@types/qrcode": "^1.5.6",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"@vitejs/plugin-react": "^6.3.1",
 		"@vitest/coverage-v8": "catalog:",
-		"jsdom": "^31.0.1",
-		"oxc-transform-react": "^0.156.0",
-		"tsrs": "7.1.0-rc.2",
+		"knip": "^6.55.0",
+		"oxc-transform-react": "^0.158.0",
 		"typescript": "^7.0.2",
 		"vite": "catalog:",
 		"vite-plus": "catalog:",
-		"vitest": "catalog:"
+		"vitest": "catalog:",
+		"zod": "^4.6.7"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.9.1",
+			"onFail": "download"
+		}
 	}
 }

@@ -1,11 +1,12 @@
-import { create, props } from '@stylexjs/stylex'
+import * as stylex from '@stylexjs/stylex'
 import qr from 'qrcode'
+import { type ComponentProps } from 'react'
 
-import { Col } from './Box'
-import { A } from './elements/A'
-import { fontSizes } from './tokens.stylex'
+import { Col } from '@/layouts/Box'
+import { A } from '@/layouts/elements/A'
+import { fontSizes } from '@/layouts/tokens/fontSizes.stylex'
 
-const styles = create({
+const styles = stylex.create({
 	legend: {
 		fontSize: fontSizes[3],
 	},
@@ -15,11 +16,19 @@ const styles = create({
 	},
 })
 
-export async function QR({ href, name }: { href: string; name: string }) {
+async function QRCode({
+	alt,
+	href,
+	...props
+}: Omit<ComponentProps<'img'>, 'src'> & { href: string }) {
 	const src = await qr.toDataURL(href)
+	return <img {...props} alt={alt} src={src} />
+}
+
+export function QRView({ href, name }: { href: string; name: string }) {
 	return (
 		<Col align='center' gap={5}>
-			<img alt={name} src={src} {...props(styles.qr)} />
+			<QRCode alt={name} href={href} {...stylex.props(styles.qr)} />
 			<A href={href} style={styles.legend}>
 				{name}
 			</A>

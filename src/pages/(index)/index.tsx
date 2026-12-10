@@ -1,4 +1,4 @@
-import { PageTemplate } from '@/components/pageTemplate'
+import { PageTemplate } from '@/components/PageTemplate'
 
 export default async function HomePage() {
 	return <PageTemplate slug='' />

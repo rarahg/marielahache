@@ -1,4 +1,4 @@
-import { PageTemplate } from '@/components/pageTemplate'
+import { PageTemplate } from '@/components/PageTemplate'
 import { getPageSlugs } from '@/data/queries/pages'
 
 export default async function Page({ slug }: { slug: string }) {

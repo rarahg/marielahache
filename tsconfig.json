@@ -3,20 +3,20 @@
 		"strict": true,
 		"target": "esnext",
 		"noEmit": true,
+		"allowImportingTsExtensions": true,
 		"isolatedModules": true,
 		"moduleDetection": "force",
 		"esModuleInterop": true,
 		"module": "esnext",
-		"types": ["vitest/importMeta", "vitest/globals"],
 		"moduleResolution": "bundler",
 		"skipLibCheck": true,
 		"noUncheckedIndexedAccess": true,
-		"exactOptionalPropertyTypes": true,
+		"erasableSyntaxOnly": true,
+		"verbatimModuleSyntax": true,
+		"exactOptionalPropertyTypes": false,
 		"jsx": "react-jsx",
-		"allowJs": true,
 		"paths": {
 			"@/*": ["./src/*"]
 		}
-	},
-	"include": ["src", "declarations.d.ts", "eslint.config.js"]
+	}
 }
