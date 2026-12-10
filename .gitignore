@@ -5,8 +5,8 @@ dist
 *.tsbuildinfo
 .cache
 .eslintcache
-.turbo
 .DS_Store
 *.pem
 public/gen
 .env
+.vitest/
