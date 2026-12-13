@@ -23,6 +23,7 @@ const styles = stylex.create({
 	atopContainer: {
 		cursor: 'pointer',
 		display: 'inline-grid',
+		minWidth: 0,
 		placeItems: 'center',
 	},
 	atopContent: {
@@ -42,11 +43,17 @@ const styles = stylex.create({
 	image: {
 		height: 'auto',
 		maxHeight: '80vh',
-		maxWidth: 'min(70vw, 40ch)',
+		maxWidth: {
+			default: '100%',
+			[breakpoints.md]: 'min(70vw, 40ch)',
+		},
 		objectFit: 'contain',
 	},
 	invisible: {
 		opacity: 0,
+	},
+	row: {
+		width: '100%',
 	},
 })
 
@@ -74,7 +81,7 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 	const many = images.length > 1
 	return (
 		<Col align='center' gap='2' py='4'>
-			<Row align='center' gap='4'>
+			<Row align='center' gap='4' justify='center' style={styles.row}>
 				{many && (
 					<Button
 						aria-label='Previous image'
