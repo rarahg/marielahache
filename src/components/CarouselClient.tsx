@@ -4,6 +4,7 @@ import {
 	ImageWithPlaceHolder,
 	isoAssert,
 	type ResponsiveImage,
+	useRegisterSwipe,
 } from '@prncss-xyz/react-utils'
 import * as stylex from '@stylexjs/stylex'
 import { useState } from 'react'
@@ -15,11 +16,12 @@ import {
 } from 'react-icons/fa6'
 
 import { Col, Row } from '@/layouts/Box'
+import { breakpoints } from '@/layouts/tokens/breakpoints.stylex'
 import { fontSizes } from '@/layouts/tokens/fontSizes.stylex'
-import { useRegisterSwipe } from '@/utils/useRegisterSwipe'
 
 const styles = stylex.create({
 	atopContainer: {
+		cursor: 'pointer',
 		display: 'inline-grid',
 		placeItems: 'center',
 	},
@@ -28,6 +30,10 @@ const styles = stylex.create({
 		gridRowStart: '1',
 	},
 	button: {
+		display: {
+			default: 'none',
+			[breakpoints.md]: 'block',
+		},
 		flexShrink: 0,
 	},
 	icon: {
@@ -78,7 +84,14 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 						<FaChevronLeft style={{ color: 'white' }} />
 					</Button>
 				)}
-				<div {...swipeHandlers} {...stylex.props(styles.atopContainer)}>
+				<Button
+					aria-label='Next image'
+					nativeButton={false}
+					onClick={() => move(1)}
+					render={<div />}
+					{...swipeHandlers}
+					{...stylex.props(styles.atopContainer)}
+				>
 					{images.map((image, i) => (
 						<div
 							key={image.src}
@@ -93,7 +106,7 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 							/>
 						</div>
 					))}
-				</div>
+				</Button>
 				{many && (
 					<Button
 						aria-label='Next image'

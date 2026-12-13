@@ -45,6 +45,9 @@ export default defineConfig({
 	},
 	fmt,
 	lint,
+	optimizeDeps: {
+		exclude: ['@prncss-xyz/react-utils'],
+	},
 	plugins: [
 		// the StyleX Vite plugin (@stylexjs/unplugin), keeps file watchers and cause the Vite dev server to keep alive when tests have completed
 		process.env.VITEST

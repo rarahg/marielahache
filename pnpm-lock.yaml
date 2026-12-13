@@ -214,8 +214,8 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@prncss-xyz/react-utils':
-        specifier: ^0.10.0
-        version: 0.10.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))(playwright@1.66.0)(react@19.3.1)(sharp@0.35.6(@types/node@26.6.12))(supports-color@8.1.1)
+        specifier: ^0.11.0
+        version: 0.11.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))(playwright@1.66.0)(react@19.3.1)(sharp@0.35.6(@types/node@26.6.12))(supports-color@8.1.1)
       '@sindresorhus/slugify':
         specifier: ^4.0.1
         version: 4.0.1
@@ -1411,8 +1411,8 @@ packages:
       oxlint: ^1
       tsrs: '>=7.1.0-beta.tsrs4'
 
-  '@prncss-xyz/react-utils@0.10.0':
-    resolution: {integrity: sha512-GPqm/NoQjxjjr2TL4Trtj0pwssY3uMslDDiV+7Rh/X6Iaet2SBtRhP0V76WxpNblA8f4tXC5aBs20EDqgM3acg==}
+  '@prncss-xyz/react-utils@0.11.0':
+    resolution: {integrity: sha512-80E43sRKnusxXqMQYpZ0rmii3y+KCaU84EwtiqoAtH5Pd5kiJYS3ZjqQ4YD/EgZuYiOSGKGjqLwmZL2PmHo9cg==}
     peerDependencies:
       playwright: '1'
       react: ^19
@@ -4640,7 +4640,7 @@ snapshots:
       oxlint: 1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))
       tsrs: 7.1.0-rc.1
 
-  '@prncss-xyz/react-utils@0.10.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))(playwright@1.66.0)(react@19.3.1)(sharp@0.35.6(@types/node@26.6.12))(supports-color@8.1.1)':
+  '@prncss-xyz/react-utils@0.11.0(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))(playwright@1.66.0)(react@19.3.1)(sharp@0.35.6(@types/node@26.6.12))(supports-color@8.1.1)':
     dependencies:
       hast-util-to-jsx-runtime: 2.3.7(supports-color@8.1.1)
       hast-util-to-string: 3.0.1
