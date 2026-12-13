@@ -60,7 +60,7 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 			return next
 		})
 	}
-	const swipeHandlers = useRegisterSwipe({ onSwipeX: move })
+	const swipeHandlers = useRegisterSwipe({ onSwipeX: (d) => move(-d) })
 	if (images.length === 0) return null
 	const image = images[index]
 	if (!image) throw new Error('No image')
@@ -78,11 +78,10 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 						<FaChevronLeft style={{ color: 'white' }} />
 					</Button>
 				)}
-				<div {...stylex.props(styles.atopContainer)}>
+				<div {...swipeHandlers} {...stylex.props(styles.atopContainer)}>
 					{images.map((image, i) => (
 						<div
 							key={image.src}
-							{...swipeHandlers}
 							{...stylex.props(
 								styles.atopContent,
 								i !== index && styles.invisible,

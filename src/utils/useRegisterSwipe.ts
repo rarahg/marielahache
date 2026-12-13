@@ -26,15 +26,18 @@ export function useRegisterSwipe({
 			}
 		},
 		onTouchEnd: (e: TouchEvent) => {
-			if (!touchStart.current) return
-			const dx = e.targetTouches[0]!.clientX - touchStart.current.x
-			const dy = e.targetTouches[0]!.clientY - touchStart.current.y
-			if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > threshold) {
-				onSwipeX?.(sgn(dx))
+			const start = touchStart.current
+			if (!start) return
+			touchStart.current = undefined
+			const touch = e.changedTouches[0]!
+			const dx = touch.clientX - start.x
+			const dy = touch.clientY - start.y
+			if (Math.abs(dx) > Math.abs(dy)) {
+				if (Math.abs(dx) > threshold) onSwipeX?.(sgn(dx))
 				return
 			}
-			if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > threshold) {
-				onSwipeY?.(sgn(dy))
+			if (Math.abs(dy) > Math.abs(dx)) {
+				if (Math.abs(dy) > threshold) onSwipeY?.(sgn(dy))
 				return
 			}
 		},
