@@ -7,7 +7,7 @@ const { title } = site
 
 export default async function QRPage() {
 	return (
-		<Col align='center' gap={7} justify='end' h='full' w='full'>
+		<Col align='center' gap='7' justify='end' h='full' w='full'>
 			<title>{'QR CODE - ' + title}</title>
 			<div />
 			<QRView href={baseUrl} name={title} />

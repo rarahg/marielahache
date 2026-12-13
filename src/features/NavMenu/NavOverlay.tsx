@@ -47,7 +47,7 @@ export function NavOverlay({ data }: { data: Data }) {
 			<Row
 				as={Dialog.Trigger}
 				justify='end'
-				p={4}
+				p='4'
 				h='full'
 				w='full'
 				style={colorStyles.direct}
@@ -58,7 +58,7 @@ export function NavOverlay({ data }: { data: Data }) {
 				<Dialog.Popup {...stylex.props(colorStyles.direct)}>
 					<Dialog.Backdrop {...stylex.props(styles.full, colorStyles.direct)} />
 					<Col justify='around' h='full' style={styles.full}>
-						<Col gap={6} justify='center'>
+						<Col gap='6' justify='center'>
 							<Dialog.Title {...stylex.props(styles.h2)}>
 								{data.title}
 							</Dialog.Title>
@@ -69,7 +69,7 @@ export function NavOverlay({ data }: { data: Data }) {
 										key={entry.to}
 										to={entry.to}
 										onClick={close}
-										p={4}
+										p='4'
 										style={[colorStyles.navLink, styles.nav]}
 									>
 										{entry.title}

@@ -10,12 +10,12 @@ const styles = stylex.create({
 })
 
 const fontSizes = {
-	1: 6,
-	2: 5,
-	3: 4,
-	4: 3,
-	5: 2,
-	6: 1,
+	1: '6',
+	2: '5',
+	3: '4',
+	4: '3',
+	5: '2',
+	6: '1',
 } as const
 
 function createHeading(

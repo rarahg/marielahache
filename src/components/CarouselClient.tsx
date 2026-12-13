@@ -67,8 +67,8 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 
 	const many = images.length > 1
 	return (
-		<Col align='center' gap={2} py={4}>
-			<Row align='center' gap={4}>
+		<Col align='center' gap='2' py='4'>
+			<Row align='center' gap='4'>
 				{many && (
 					<Button
 						aria-label='Previous image'
@@ -105,7 +105,7 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 				)}
 			</Row>
 			{many && (
-				<Row align='center' gap={3} style={styles.icon}>
+				<Row align='center' gap='3' style={styles.icon}>
 					{images.map((_, i) => (
 						<Button
 							aria-label={`Image ${i + 1}`}

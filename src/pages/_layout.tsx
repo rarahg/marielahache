@@ -44,7 +44,7 @@ export default async function RootLayout({
 						title,
 					}}
 				/>
-				<Col align='center' as='main' p={4}>
+				<Col align='center' as='main' p='4'>
 					{children}
 				</Col>
 			</Col>

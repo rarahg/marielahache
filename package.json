@@ -43,7 +43,7 @@
 		"@commitlint/config-conventional": "^21.3.0",
 		"@commitlint/types": "^21.3.0",
 		"@playwright/test": "1.66.0",
-		"@prncss-xyz/config": "^0.5.1",
+		"@prncss-xyz/config": "^0.6.0",
 		"@stylexjs/unplugin": "^0.19.2",
 		"@types/node": "^26.6.12",
 		"@types/qrcode": "^1.5.6",

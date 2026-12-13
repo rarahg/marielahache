@@ -15,13 +15,13 @@ const styles = stylex.create({
 export function NavBar({ data }: { data: Data }) {
 	return (
 		<Col as='nav' align='center' style={styles.bar}>
-			<Row gap={3}>
+			<Row gap='3'>
 				{data.entries.map((entry) => (
 					<Box
 						as={NavLink}
 						key={entry.to}
 						to={entry.to}
-						p={4}
+						p='4'
 						style={colorStyles.navLink}
 					>
 						{entry.title}
