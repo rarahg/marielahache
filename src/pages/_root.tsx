@@ -15,6 +15,7 @@ const styles = stylex.create({
 		backgroundColor: colors.background,
 		color: colors.text,
 		fontFamily: fontFamilies.base,
+		scrollbarGutter: 'stable',
 	},
 })
 
