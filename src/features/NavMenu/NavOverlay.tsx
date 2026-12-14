@@ -52,6 +52,7 @@ export function NavOverlay({ data }: { data: Data }) {
 		<Dialog.Root onOpenChange={handleOpenChange} open={visible}>
 			<Row
 				as={Dialog.Trigger}
+				aria-label='Ouvrir le menu'
 				justify='end'
 				p='4'
 				h='full'

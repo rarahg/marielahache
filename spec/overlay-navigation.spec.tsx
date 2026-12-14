@@ -11,7 +11,9 @@ test('overlay menu stays open until the destination page is ready', async ({
 	const root = buildBasePath(process.env)
 	await page.goto(root)
 	await page.waitForLoadState('networkidle')
-	await page.locator('button[aria-haspopup="dialog"]').click()
+	await page
+		.getByRole('button', { name: 'Ouvrir le menu', exact: true })
+		.click()
 	const menu = page.getByRole('dialog')
 	const contacts = menu.getByRole('link', { name: 'Contacts', exact: true })
 	await expect(contacts).toBeVisible()
@@ -46,7 +48,9 @@ test('overlay menu stays closed during a later navigation from elsewhere', async
 	const root = buildBasePath(process.env)
 	await page.goto(root)
 	await page.waitForLoadState('networkidle')
-	await page.locator('button[aria-haspopup="dialog"]').click()
+	await page
+		.getByRole('button', { name: 'Ouvrir le menu', exact: true })
+		.click()
 	const menu = page.getByRole('dialog')
 	await menu.getByRole('link', { name: 'Contacts', exact: true }).click()
 	await expect(menu).toHaveCount(0)
