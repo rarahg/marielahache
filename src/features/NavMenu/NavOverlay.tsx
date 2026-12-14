@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { FaBars } from 'react-icons/fa'
 import { IoClose } from 'react-icons/io5'
 
-import { NavLink } from '@/components/NavLink'
+import { NavLink, useNavigationPending } from '@/components/NavLink'
 import { Box, Col, Row } from '@/layouts/Box'
 import { fontFamilies } from '@/layouts/tokens/fontFamilies.stylex'
 import { fontSizes } from '@/layouts/tokens/fontSizes.stylex'
@@ -38,12 +38,18 @@ const styles = stylex.create({
 })
 
 export function NavOverlay({ data }: { data: Data }) {
-	const [open, setOpen] = useState(false)
-	function close() {
-		setOpen(false)
+	const [state, setState] = useState<'closed' | 'closing' | 'open'>('closed')
+	const pending = useNavigationPending()
+	if (state === 'closing' && !pending) setState('closed')
+	const visible = state !== 'closed'
+	function handleOpenChange(nextOpen: boolean) {
+		setState(nextOpen ? 'open' : 'closed')
+	}
+	function closeAfterNavigation() {
+		setState('closing')
 	}
 	return (
-		<Dialog.Root onOpenChange={setOpen} open={open}>
+		<Dialog.Root onOpenChange={handleOpenChange} open={visible}>
 			<Row
 				as={Dialog.Trigger}
 				justify='end'
@@ -68,7 +74,7 @@ export function NavOverlay({ data }: { data: Data }) {
 										as={NavLink}
 										key={entry.to}
 										to={entry.to}
-										onClick={close}
+										onClick={closeAfterNavigation}
 										p='4'
 										style={[colorStyles.navLink, styles.nav]}
 									>

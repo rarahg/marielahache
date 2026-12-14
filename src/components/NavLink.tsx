@@ -39,6 +39,20 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 	)
 }
 
+function useNavigation() {
+	const navigation = use(NavigationContext)
+	isoAssert(navigation, 'NavigationProvider is missing')
+	return navigation
+}
+
+/**
+ * Whether a navigation started through `NavLink` is still in flight, until the
+ * destination page has been rendered.
+ */
+export function useNavigationPending() {
+	return useNavigation().next !== undefined
+}
+
 export function NavLink({
 	to,
 	children,
@@ -46,9 +60,7 @@ export function NavLink({
 	scroll,
 	...rest
 }: Omit<ComponentProps<typeof Link>, 'to'> & { to: string }) {
-	const navigation = use(NavigationContext)
-	isoAssert(navigation, 'NavLink must be rendered inside NavigationProvider')
-	const { last, next, navigate } = navigation
+	const { last, next, navigate } = useNavigation()
 	return (
 		<Link
 			{...rest}

@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
-import { buildBasePath, noop } from '@prncss-xyz/react-utils'
+import { buildBasePath } from '@prncss-xyz/react-utils'
+
+import { holdRscResponses } from './holdRscResponses'
 
 test('navigation highlights the destination before its page loads', async ({
 	page,
@@ -11,14 +13,7 @@ test('navigation highlights the destination before its page loads', async ({
 	const home = nav.getByRole('link', { name: 'Accueil', exact: true })
 	const contacts = nav.getByRole('link', { name: 'Contacts', exact: true })
 	await expect(home).toHaveAttribute('aria-current', 'page')
-	let release: () => void = noop
-	const responseGate = new Promise<void>((resolve) => {
-		release = resolve
-	})
-	await page.route('**/RSC/**', async (route) => {
-		await responseGate
-		await route.continue()
-	})
+	const release = await holdRscResponses(page)
 	await contacts.click()
 	try {
 		await expect(contacts).toHaveAttribute('aria-current', 'page')
