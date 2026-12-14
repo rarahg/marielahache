@@ -19,8 +19,16 @@ test('overlay menu stays open until the destination page is ready', async ({
 	await contacts.click()
 	try {
 		await expect(contacts).toHaveAttribute('aria-current', 'page')
-		await page.waitForTimeout(500)
-		await expect(contacts).toBeVisible()
+		const started = performance.now()
+		await expect
+			.poll(
+				async () => {
+					expect(await contacts.isVisible()).toBe(true)
+					return performance.now() - started
+				},
+				{ message: 'menu stays open while RSC is held', intervals: [50] },
+			)
+			.toBeGreaterThanOrEqual(200)
 		await expect(page).toHaveURL(new RegExp(`${root}$`))
 	} finally {
 		release()
@@ -48,7 +56,16 @@ test('overlay menu stays closed during a later navigation from elsewhere', async
 	await later.dispatchEvent('click')
 	try {
 		await expect(later).toHaveAttribute('aria-current', 'page')
-		await page.waitForTimeout(500)
+		const started = performance.now()
+		await expect
+			.poll(
+				async () => {
+					expect(await menu.count()).toBe(0)
+					return performance.now() - started
+				},
+				{ message: 'menu stays closed while RSC is held', intervals: [50] },
+			)
+			.toBeGreaterThanOrEqual(200)
 		await expect(page).toHaveURL(new RegExp(`${root}contacts$`))
 		await expect(menu).toHaveCount(0)
 	} finally {
