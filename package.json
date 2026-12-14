@@ -26,6 +26,7 @@
 		"@sindresorhus/slugify": "^4.0.1",
 		"@stylexjs/stylex": "^0.19.2",
 		"airtable": "^0.12.2",
+		"embla-carousel-react": "^8.6.0",
 		"playwright": "1.66.0",
 		"playwright-core": "1.66.0",
 		"qrcode": "^1.5.4",

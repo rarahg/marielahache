@@ -4,10 +4,12 @@ import {
 	ImageWithPlaceHolder,
 	isoAssert,
 	type ResponsiveImage,
-	useRegisterSwipe,
 } from '@prncss-xyz/react-utils'
 import * as stylex from '@stylexjs/stylex'
-import { useState } from 'react'
+import useEmblaCarousel, {
+	type UseEmblaCarouselType,
+} from 'embla-carousel-react'
+import { useEffect, useState } from 'react'
 import {
 	FaChevronLeft,
 	FaChevronRight,
@@ -18,18 +20,9 @@ import {
 import { Col, Row } from '@/layouts/Box'
 import { breakpoints } from '@/layouts/tokens/breakpoints.stylex'
 import { fontSizes } from '@/layouts/tokens/fontSizes.stylex'
+import { spaces } from '@/layouts/tokens/spaces.stylex'
 
 const styles = stylex.create({
-	atopContainer: {
-		cursor: 'pointer',
-		display: 'inline-grid',
-		minWidth: 0,
-		placeItems: 'center',
-	},
-	atopContent: {
-		gridColumnStart: '1',
-		gridRowStart: '1',
-	},
 	button: {
 		display: {
 			default: 'none',
@@ -37,23 +30,39 @@ const styles = stylex.create({
 		},
 		flexShrink: 0,
 	},
+	container: {
+		display: 'flex',
+	},
 	icon: {
 		fontSize: fontSizes[3],
 	},
 	image: {
 		height: 'auto',
 		maxHeight: '80vh',
-		maxWidth: {
-			default: '100%',
-			[breakpoints.md]: 'min(70vw, 40ch)',
-		},
+		maxWidth: '100%',
 		objectFit: 'contain',
-	},
-	invisible: {
-		opacity: 0,
 	},
 	row: {
 		width: '100%',
+	},
+	slide: {
+		alignItems: 'center',
+		display: 'flex',
+		flexGrow: '0',
+		flexShrink: '0',
+		flexBasis: '100%',
+		justifyContent: 'center',
+		marginRight: spaces[5],
+		minWidth: 0,
+	},
+	viewport: {
+		cursor: 'pointer',
+		minWidth: 0,
+		overflow: 'hidden',
+		width: {
+			default: '100%',
+			[breakpoints.md]: 'min(70vw, 40ch)',
+		},
 	},
 })
 
@@ -64,28 +73,28 @@ function imageClassName() {
 }
 
 export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
-	const [index, setIndex] = useState(0)
-	function move(delta: number) {
-		setIndex((last) => {
-			const next = last + delta
-			if (next < 0) return next + images.length
-			if (next >= images.length) return next - images.length
-			return next
-		})
-	}
-	const swipeHandlers = useRegisterSwipe({ onSwipeX: (d) => move(-d) })
-	if (images.length === 0) return null
-	const image = images[index]
-	if (!image) throw new Error('No image')
-
 	const many = images.length > 1
+	const [viewportRef, embla] = useEmblaCarousel({ loop: true, watchDrag: many })
+	const [index, setIndex] = useState(0)
+	useEffect(() => {
+		if (!embla) return
+		function update(api: NonNullable<UseEmblaCarouselType[1]>) {
+			setIndex(api.selectedScrollSnap())
+		}
+		embla.on('select', update)
+		return () => {
+			embla.off('select', update)
+		}
+	}, [embla])
+	if (images.length === 0) return null
+
 	return (
-		<Col align='center' gap='2' py='4'>
+		<Col align='center' gap='4' py='4'>
 			<Row align='center' gap='4' justify='center' style={styles.row}>
 				{many && (
 					<Button
 						aria-label='Previous image'
-						onClick={() => move(-1)}
+						onClick={() => embla?.scrollPrev()}
 						{...stylex.props(styles.button)}
 					>
 						<FaChevronLeft style={{ color: 'white' }} />
@@ -94,30 +103,26 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 				<Button
 					aria-label='Next image'
 					nativeButton={false}
-					onClick={() => move(1)}
+					onClick={() => embla?.scrollNext()}
+					ref={viewportRef}
 					render={<div />}
-					{...swipeHandlers}
-					{...stylex.props(styles.atopContainer)}
+					{...stylex.props(styles.viewport)}
 				>
-					{images.map((image, i) => (
-						<div
-							key={image.src}
-							{...stylex.props(
-								styles.atopContent,
-								i !== index && styles.invisible,
-							)}
-						>
-							<ImageWithPlaceHolder
-								image={image}
-								imgClassName={imageClassName()}
-							/>
-						</div>
-					))}
+					<div {...stylex.props(styles.container)}>
+						{images.map((image) => (
+							<div key={image.src} {...stylex.props(styles.slide)}>
+								<ImageWithPlaceHolder
+									image={image}
+									imgClassName={imageClassName()}
+								/>
+							</div>
+						))}
+					</div>
 				</Button>
 				{many && (
 					<Button
 						aria-label='Next image'
-						onClick={() => move(1)}
+						onClick={() => embla?.scrollNext()}
 						{...stylex.props(styles.button)}
 					>
 						<FaChevronRight />
@@ -131,7 +136,7 @@ export function CarouselClient({ images }: { images: ResponsiveImage[] }) {
 							aria-label={`Image ${i + 1}`}
 							aria-pressed={i === index}
 							key={i}
-							onClick={() => setIndex(i)}
+							onClick={() => embla?.scrollTo(i)}
 						>
 							{i === index ? (
 								<FaCircle aria-hidden='true' size='0.6em' />
