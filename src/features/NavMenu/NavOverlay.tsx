@@ -22,8 +22,8 @@ const styles = stylex.create({
 		bottom: 0,
 		left: 0,
 		position: 'fixed',
-		right: 0,
 		top: 0,
+		width: '100vw',
 	},
 	h2: {
 		fontFamily: fontFamilies.heading,
