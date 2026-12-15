@@ -1,1 +1,3 @@
+main_worktree="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+[ -f .env ] || [ ! -f "$main_worktree/.env" ] || cp "$main_worktree/.env" .env
 vp install
