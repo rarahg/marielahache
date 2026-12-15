@@ -5,6 +5,7 @@ import { type ComponentProps } from 'react'
 import { Col } from '@/layouts/Box'
 import { A } from '@/layouts/elements/A'
 import { fontSizes } from '@/layouts/tokens/fontSizes.stylex'
+import { baseUrl } from '@/meta'
 
 const styles = stylex.create({
 	legend: {
@@ -21,7 +22,7 @@ async function QRCode({
 	href,
 	...props
 }: Omit<ComponentProps<'img'>, 'src'> & { href: string }) {
-	const src = await qr.toDataURL(href)
+	const src = await qr.toDataURL(new URL(href, baseUrl).href)
 	return <img {...props} alt={alt} src={src} />
 }
 
