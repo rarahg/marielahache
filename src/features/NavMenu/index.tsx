@@ -16,6 +16,7 @@ const styles = stylex.create({
 		fontWeight: fontWeights.semi,
 		position: 'sticky',
 		top: 0,
+		zIndex: 1,
 	},
 	md: {
 		display: {
